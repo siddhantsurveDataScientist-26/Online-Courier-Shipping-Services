@@ -1,0 +1,202 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Main.master.cs" Inherits="Online_Courier_Shipping.Main" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>SwiftShip Logistics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        /* HEADER */
+        .header {
+            background: #0b3c5d;
+            color: #fff;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: #ffcc00;
+        }
+
+        /* 🔹 PROFILE MENU (ADDED – DOES NOT AFFECT EXISTING CODE) */
+        .profile-wrapper {
+            position: relative;
+        }
+
+        .profile-icon {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* ✅ IMAGE STYLE (ONLY ADDITION) */
+        .profile-icon img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: transparent;
+        }
+
+        .profile-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 50px;
+            background: #ffffff;
+            min-width: 160px;
+            border-radius: 6px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        .profile-menu a {
+            display: block;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .profile-menu a:hover {
+            background: #f1f1f1;
+        }
+
+        /* NAVBAR */
+        .nav {
+            background: #072b42;
+            padding: 12px 40px;
+        }
+
+        .nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 30px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .nav a:hover {
+            color: #ffcc00;
+        }
+
+        /* CONTENT */
+        .page-content {
+            padding: 40px;
+            min-height: 600px;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #072b42;
+            color: #ccc;
+            text-align: center;
+            padding: 18px;
+            font-size: 14px;
+        }
+
+        @media(max-width: 768px) {
+            .header, .nav, .page-content {
+                padding: 20px;
+            }
+        }
+        @media print {
+
+    .header,
+    .nav,
+    .footer {
+        display: none !important;
+    }
+
+    .page-content {
+        padding: 0 !important;
+    }
+
+}
+    </style>
+
+    <!-- 🔹 SCRIPT (ONLY FOR PROFILE TOGGLE – UNCHANGED) -->
+    <script>
+        function toggleProfileMenu() {
+            var menu = document.getElementById("profileMenu");
+            menu.style.display = (menu.style.display === "block") ? "none" : "block";
+        }
+
+        document.addEventListener("click", function (e) {
+            var wrapper = document.getElementById("profileWrapper");
+            if (wrapper && !wrapper.contains(e.target)) {
+                document.getElementById("profileMenu").style.display = "none";
+            }
+        });
+    </script>
+</head>
+
+<body>
+<form runat="server">
+
+    <div class="header">
+        <div class="brand">Swift<span>Ship</span></div>
+
+        <!-- 🔹 PROFILE ICON (IMAGE ONLY, LOGIC SAME) -->
+        <div id="profileWrapper" class="profile-wrapper">
+            <span class="profile-icon" onclick="toggleProfileMenu()">
+               <asp:Image ID="imgProfile"
+    runat="server"
+    ImageUrl="~/Images/profile.png"
+    CssClass="profile-img" />
+
+            </span>
+
+            <div id="profileMenu" class="profile-menu">
+                <asp:LinkButton ID="lnkViewProfile" runat="server"
+    CausesValidation="false"
+    OnClick="lnkViewProfile_Click">
+    View Profile
+</asp:LinkButton>
+
+<asp:LinkButton ID="lnkLogout" runat="server"
+    CausesValidation="false"
+    OnClick="lnkLogout_Click">
+    Logout
+</asp:LinkButton>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="nav">
+        <a runat="server" href="~/MHome.aspx">Home</a>
+        <a runat="server" href="~/BookShipping.aspx">Book Shipping</a>
+        <a runat="server" href="~/RescheduleParcel.aspx">Reschedule Parcel</a>
+        <a runat="server" href="~/CancelBooking.aspx">Cancel Booking</a>
+        <a runat="server" href="~/ShippingCalculator.aspx">Shipping Calculator</a>
+        <a runat="server" href="~/MContactUs.aspx">Contact Us</a>
+        <a runat="server" href="~/MFeedback.aspx">Feedback</a>
+        <a runat="server" href="~/MAbout.aspx">About Us</a>
+    </div>
+
+    <div class="page-content">
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+    </div>
+
+    <div class="footer">
+        2026 SwiftShip Logistics • Built for Speed, Scale & Trust
+    </div>
+
+</form>
+</body>
+</html>

@@ -1,0 +1,181 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="AdminMaster.master.cs" Inherits="Online_Courier_Shipping.AdminMaster" %>
+
+
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>Admin Panel</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f7fb;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            position: fixed;
+            background: #0b3c5d;
+            color: #fff;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px 20px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .sidebar a:hover {
+            background: #1565c0;
+        }
+
+        .topbar {
+            margin-left: 240px;
+            background: #fff;
+            padding: 16px 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-icon {
+            width: 40px;
+            height: 40px;
+            background: #1565c0;
+            color: #fff;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .content {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        /* ===== CHANGE PASSWORD POPUP ===== */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 90px;
+            right: 40px;
+            width: 300px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,.25);
+            z-index: 999;
+        }
+
+        .popup h4 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #0b3c5d;
+        }
+
+        .popup input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .popup button {
+            width: 100%;
+            padding: 10px;
+            background: #1565c0;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .popup button:hover {
+            background: #0b3c5d;
+        }
+
+        .msg {
+            font-size: 13px;
+            margin-top: 8px;
+            text-align: center;
+        }
+    </style>
+
+    <script>
+        function togglePopup() {
+            var p = document.getElementById("pwdPopup");
+            p.style.display = (p.style.display === "block") ? "none" : "block";
+        }
+    </script>
+</head>
+
+<body>
+<form runat="server">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🚚 Admin</h2>
+        <a href="AdminDashboard.aspx">Dashboard</a>
+        <a href="ConfirmOrders.aspx">Confirm Orders</a>
+        <a href="AdminCancelOrders.aspx">Cancel Orders</a>
+        <a href="AdminReschedule.aspx">Reschedule Parcels</a>
+        <a href="AdminContactMessages.aspx">Contact Messages</a>
+        <a href="AdminFeedback.aspx">Feedbacks</a>
+        <a href="AdminInvoices.aspx">Invoices</a>
+        <a href="AdminPayment.aspx">Payments</a>
+        <a href="AdminReport.aspx">Report</a>
+        <a href="Home.aspx">Logout</a>
+    </div>
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <h3>Admin Panel</h3>
+
+        <!-- ADMIN ICON -->
+        <div class="admin-icon" onclick="togglePopup()">A</div>
+    </div>
+
+    <!-- CHANGE PASSWORD POPUP -->
+    <div id="pwdPopup" class="popup">
+        <h4>Change Password</h4>
+
+        <asp:TextBox ID="txtOldPassword" runat="server"
+            TextMode="Password" placeholder="Old Password" />
+
+        <asp:TextBox ID="txtNewPassword" runat="server"
+            TextMode="Password" placeholder="New Password" />
+
+        <asp:TextBox ID="txtConfirmPassword" runat="server"
+            TextMode="Password" placeholder="Confirm Password" />
+
+        <asp:Button ID="btnChangePassword" runat="server"
+            Text="Update Password"
+            OnClick="btnChangePassword_Click" />
+
+        <asp:Label ID="lblPwdMsg" runat="server" CssClass="msg" />
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+    </div>
+
+</form>
+</body>
+</html>

@@ -1,0 +1,101 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Index.master.cs" Inherits="Online_Courier_Shipping.Index" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>SwiftShip Logistics</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        /* HEADER */
+        .header {
+            background: #0b3c5d;
+            color: #fff;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: #ffcc00;
+        }
+
+        /* NAVBAR */
+        .nav {
+            background: #072b42;
+            padding: 12px 40px;
+        }
+
+        .nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-right: 30px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .nav a:hover {
+            color: #ffcc00;
+        }
+
+        /* CONTENT */
+        .page-content {
+            padding: 40px;
+            min-height: 600px;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #072b42;
+            color: #ccc;
+            text-align: center;
+            padding: 18px;
+            font-size: 14px;
+        }
+
+        @media(max-width: 768px) {
+            .header, .nav, .page-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<form runat="server">
+
+    <div class="header">
+        <div class="brand">Swift<span>Ship</span></div>
+        <div>Global Courier & Logistics Platform</div>
+    </div>
+
+    <div class="nav">
+        <a runat="server" href="~/Home.aspx">Home</a>
+        <a runat="server" href="~/Login.aspx">Login</a>
+        <a runat="server" href="~/ContactUs.aspx">Contact Us</a>
+        <a runat="server" href="~/Feedback.aspx">Feedback</a>
+        <a runat="server" href="~/About.aspx">About Us</a>
+    </div>
+
+    <div class="page-content">
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+    </div>
+
+    <div class="footer">
+         2026 SwiftShip Logistics • Built for Speed, Scale & Trust
+    </div>
+
+</form>
+</body>
+</html>

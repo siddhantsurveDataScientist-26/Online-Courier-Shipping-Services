@@ -1,0 +1,17 @@
+﻿<Advertisements>
+
+  <Ad>
+    <ImageUrl>~/Images/ad1.png</ImageUrl>
+    <NavigateUrl></NavigateUrl>
+    <AlternateText>Fast Delivery</AlternateText>
+    <Impressions>1</Impressions>
+  </Ad>
+
+  <Ad>
+    <ImageUrl>~/Images/ad2.png</ImageUrl>
+    <NavigateUrl></NavigateUrl>
+    <AlternateText>Corporate Shipping</AlternateText>
+    <Impressions>1</Impressions>
+  </Ad>
+
+</Advertisements>

@@ -1,0 +1,195 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="UserDashboard.master.cs" Inherits="Online_Courier_Shipping.UserDashboard" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>SwiftShip • User Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #eef2f7;
+        }
+
+        /* ===== TOP BAR ===== */
+        .topbar {
+            height: 70px;
+            background: linear-gradient(135deg, #0b3c5d, #1565c0);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ffcc00;
+        }
+
+        .user-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .user-box img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid #ffcc00;
+            object-fit: cover;
+        }
+
+        .user-box span {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        /* ===== LAYOUT ===== */
+        .layout {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 260px;
+            background: #ffffff;
+            padding: 25px 0;
+            box-shadow: 4px 0 18px rgba(0,0,0,0.1);
+        }
+
+        .menu-title {
+            padding: 0 30px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #999;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 30px;
+            color: #0b3c5d;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            background: linear-gradient(135deg,#1e88e5,#1565c0);
+            color: #fff;
+        }
+
+        .menu a i {
+            font-style: normal;
+            font-size: 18px;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .content {
+            flex: 1;
+            padding: 40px;
+            background: #eef2f7;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 18px;
+            font-size: 14px;
+            color: #777;
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 220px;
+            }
+        }
+
+        @media(max-width: 768px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<form runat="server">
+
+    <!-- ===== TOP BAR ===== -->
+    <div class="topbar">
+        <div class="logo">Swift<span>Ship</span></div>
+
+        <div class="user-box">
+            <img src="Images/profile.png" alt="User Profile" />
+            <span>My Account</span>
+        </div>
+    </div>
+
+    <!-- ===== MAIN LAYOUT ===== -->
+    <div class="layout">
+
+        <!-- ===== SIDEBAR ===== -->
+        <div class="sidebar">
+            <div class="menu-title">Navigation</div>
+
+            <div class="menu">
+                <a runat="server" href="~/MHome.aspx">
+                    <i>🏠</i> Go to Home
+                </a>
+
+                <a runat="server" href="~/MyProfile.aspx">
+                    <i>👤</i> My Profile
+                </a>
+
+                <a runat="server" href="~/MyOrders.aspx">
+                    <i>📦</i> My Orders
+                </a>
+
+               
+
+                <a runat="server" href="~/Login.aspx">
+                    <i>🚪</i> Logout
+                </a>
+            </div>
+        </div>
+
+        <!-- ===== PAGE CONTENT ===== -->
+        <div class="content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        © 2026 SwiftShip Logistics • Secure User Dashboard
+    </div>
+
+</form>
+</body>
+</html>
